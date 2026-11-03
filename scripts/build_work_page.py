@@ -28,6 +28,8 @@ SITE = ROOT / "site"
 SOURCES = ROOT / "scripts" / "sources"
 
 TYPES = [("books", "Books"), ("video", "Video"), ("games", "Games")]
+GROUP_HEAD = {"books": ("Books and comics", "Novels and comic series."), "video": ("Video", "Channels, animated shorts, film and animation."),
+              "games": ("Games", "Browser games.")}
 TYPE_LABEL = dict(TYPES, web="Web & design")
 NOT_STUDIO_TITLES = ("runwae-and-glb",)  # apparel labels are not studio titles (DECISIONS #56)
 TITLE_TYPE = {"/titles/us-against-the-world": "books", "/titles/talon": "books",
@@ -124,10 +126,20 @@ def design_items():
     return out
 
 
+def img_dims(rel):
+    """width/height attributes from the file itself, so the page reserves space (no layout shift, STUDIOS-A11Y/CLS)."""
+    try:
+        from PIL import Image
+        with Image.open(SITE / rel.lstrip("/")) as im:
+            return f' width="{im.size[0]}" height="{im.size[1]}"'
+    except Exception:
+        return ""
+
+
 def card(i, tag=True):
     label = f'<span class="wk-cat">{TYPE_LABEL[i["type"]]}</span>' if tag else ""
     if i["img"]:
-        media = f'<div class="wk-media"><img src="/{esc(i["img"].lstrip("/"))}" alt="{esc(i["alt"])}" loading="lazy"></div>'
+        media = f'<div class="wk-media"><img src="/{esc(i["img"].lstrip("/"))}" alt="{esc(i["alt"])}" loading="lazy"{img_dims(i["img"])}></div>'
     else:
         stage = (f'<span class="wk-type-stage">{f"""<span class="stage-bar">{i["bar"]}</span>""" if i["bar"] else ""}'
                  f'{esc(i["stage"])}</span>') if i.get("stage") else ""
@@ -170,6 +182,11 @@ def build():
               for t, label in TYPES]
     targets = "".join(f'<span class="wk-t" id="{c}"></span>' for c in ["all", "books", "video", "games"])
     how = (SOURCES / "how-it-works.html").read_text()
+    groups = "\n".join(
+        f'    <div class="wk-group" id="{t}-group" data-type="{t}">\n'
+        f'      <div class="wk-group-h"><h2>{GROUP_HEAD[t][0]}</h2><p>{GROUP_HEAD[t][1]}</p></div>\n'
+        f'    <div class="wk-grid">\n' + "\n".join(card(i, tag=False) for i in items if i["type"] == t) + "\n    </div>\n    </div>"
+        for t, _ in TYPES)  # one section per kind: a game never sits beside a film or a book (Principal 2026-11-03)
     main = f'''<main id="main" tabindex="-1">
   <section class="wrap hero">
     <p class="eyebrow">Releases</p>
@@ -186,9 +203,7 @@ def build():
         {"".join(links)}
       </nav>
     </div>
-    <div class="wk-grid">
-{chr(10).join(card(i, tag=False) for i in items)}
-    </div>
+{groups}
   </section>
 {how}</main>'''
     swap_page("releases", main, "Releases", "Our own books, comics, video and games, each with how far along it is.", "https://buttsstudios.com/releases", script="releases.js")

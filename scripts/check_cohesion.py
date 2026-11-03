@@ -9,7 +9,7 @@ Proves, over every site page (archived client originals under site/work/ excepte
 - copy rules: no "AHL" / "Anne Huntington", no "free"; GLB only on the apparel pages;
 - CSS rules: border-radius <= 4px (50% only on round elements), no one-sided accent stripes (2px+ single-edge borders);
 - /contact exists and is in the URL map and sitemap.
-- header exactly About · Releases · Work · Shop (Principal 2026-11-02; no Partnerships/Services tab, a Shop tab on every page);
+- header exactly Releases · Work · Shop (no About tab; the logo is home; Principal 2026-11-03) (Principal 2026-11-02; no Partnerships/Services tab, a Shop tab on every page);
   footer Releases · Studio · Shop; /releases has the four filters (All, Books, Video, Games) with hash anchors and no Runwae/GLB;
   no page (archives included) links a retired page (/titles, /portfolio, /partnerships, /slate, /titles/runwae-and-glb).
 
@@ -26,9 +26,9 @@ import url_map as U  # noqa: E402
 SITE = U.SITE
 HOSTS = set(U.RETIRED_HOSTS) | set(getattr(U, 'PENDING_REMOVAL_HOSTS', []))
 GLB_OK = {'work.html', 'titles/the-little-things.html'}
-# 2026-11-02 (Principal: "releases (internal) and work (clients)"): header About · Releases · Work · Shop; /releases filters;
+# 2026-11-02 (Principal: "releases (internal) and work (clients)"): header Releases · Work · Shop; /releases filters;
 # retired pages 404 and are never linked.
-NAV_WANT = [('/', 'About'), ('/releases', 'Releases'), ('/work', 'Work'), ('/shop', 'Shop')]
+NAV_WANT = [('/releases', 'Releases'), ('/work', 'Work'), ('/shop', 'Shop')]
 FOOT_WANT = [('Releases', [('/releases', 'All releases'), ('/books', 'Books'), ('/video', 'Video'), ('/games', 'Games')]),
              ('Studio', [('/work', 'Work'), ('/how-we-work', 'How we work'), ('/contact', 'Contact'), ('https://www.instagram.com/buttsstudios/', 'Instagram')]),
              ('Shop', [('/shop', 'Shop')])]
@@ -65,7 +65,7 @@ def main():
         if n:
             links = re.findall(r'<a href="([^"]+)"(?: aria-current="page")?>([^<]+)</a>', n.group(0).split('<nav>', 1)[-1])
             if links != NAV_WANT:
-                problems.append('%s: header nav %s, want About · Releases · Work · Shop' % (rel, ' · '.join(l for _, l in links)))
+                problems.append('%s: header nav %s, want Releases · Work · Shop' % (rel, ' · '.join(l for _, l in links)))
         if f:
             cols = [(h, re.findall(r'<a href="([^"]+)"[^>]*>([^<]+)</a>', body))
                     for h, body in re.findall(r'<nav class="ff-col[^"]*" aria-label="[^"]+"><h4>([^<]+)</h4>(.*?)</nav>', f.group(0), re.S)]

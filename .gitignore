@@ -69,3 +69,4 @@ build/
 
 # standard org key location (2026-10-28)
 .keys/
+__pycache__/

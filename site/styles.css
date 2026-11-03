@@ -446,6 +446,11 @@ main p, main li { overflow-wrap: break-word; }
 .door:hover .door-go { color: var(--gold); }
 @media (max-width: 760px) { .doors { grid-template-columns: 1fr; } .door { border-right: 0; border-bottom: 1px solid var(--line); min-height: 0; } .door:last-child { border-bottom: 0; } }
 
+.wk-group + .wk-group { margin-top: 72px; padding-top: 48px; border-top: 1px solid var(--line); }
+.wk-group[hidden] { display: none; }
+.wk-group-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; margin-bottom: 28px; }
+.wk-group-h h2 { margin: 0; }
+.wk-group-h p { margin: 0; color: var(--muted); }
 .wk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; }
 .wk-card { display: block; min-width: 0; text-decoration: none; color: inherit; }
 .wk-card[hidden] { display: none; }

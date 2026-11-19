@@ -101,6 +101,12 @@ def page_map():
     return m
 
 
+# Hidden pages (2026-11-19, R1119-STUDIOS-HIDDEN-LABS): deployed but NOT in page_map, sitemap, robots or any nav/footer/link.
+# They carry <meta name=robots noindex> and the X-Robots-Tag header below. To show a page: add it to STATIC_PAGES, link it, drop it here.
+HIDDEN_PATHS = ['/labs/preserve-one', '/labs/electronics']
+HIDDEN_SOURCE = '/labs/(preserve-one|electronics)(/.*)?'
+HIDDEN_ROBOTS = 'noindex, nofollow, noarchive'
+
 SHOP_ORIGIN = 'https://shop-buttsstudios.vercel.app'
 
 # R1119-HQ4-STUDIOS-47 (2026-11-20): security headers. Same CSP family as the GLB/Runwae shops. 'unsafe-inline' for scripts and
@@ -130,6 +136,7 @@ def build_headers():
         {'source': '/', 'headers': _h(('Access-Control-Allow-Origin', ACAO_SELF))},
         {'source': '/((?!assets/|shop|games/|work/)[^.]+)', 'headers': _h(('Access-Control-Allow-Origin', ACAO_SELF))},
         {'source': '/assets/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=604800'}]},
+        {'source': HIDDEN_SOURCE, 'headers': _h(('X-Robots-Tag', HIDDEN_ROBOTS))},
     ]
 
 

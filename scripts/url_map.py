@@ -103,6 +103,35 @@ def page_map():
 
 SHOP_ORIGIN = 'https://shop-buttsstudios.vercel.app'
 
+# R1119-HQ4-STUDIOS-47 (2026-11-20): security headers. Same CSP family as the GLB/Runwae shops. 'unsafe-inline' for scripts and
+# styles: the pages carry an inline theme snippet and the Next game builds inline their bootstrap; no nonce/hash pipeline yet.
+# HSTS: includeSubDomains WITHOUT preload (preload only once every subdomain is confirmed https-only).
+HSTS = 'max-age=63072000; includeSubDomains'
+APEX_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; form-action 'self' https://checkout.stripe.com https://buy.stripe.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+GAME_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://*.stripe.com; media-src 'self' data: blob:; connect-src 'self' https://api.stripe.com https://*.googleapis.com https://*.firebaseio.com; frame-src https://js.stripe.com https://hooks.stripe.com https://checkout.stripe.com; form-action 'self' https://checkout.stripe.com https://buy.stripe.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+WORK_CSP = "frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+GAMES_RE = '(cards|glowgrid|sliding-numbers)'
+ACAO_SELF = 'https://buttsstudios.com'
+
+
+def _h(*pairs):
+    return [{'key': k, 'value': v} for k, v in pairs]
+
+
+def build_headers():
+    common = _h(('Strict-Transport-Security', HSTS), ('X-Frame-Options', 'DENY'), ('X-Content-Type-Options', 'nosniff'),
+                ('Referrer-Policy', 'strict-origin-when-cross-origin'), ('Permissions-Policy', 'camera=(), microphone=(), geolocation=()'))
+    return [
+        {'source': '/(.*)', 'headers': common},
+        {'source': '/((?!shop(?:/|$)|work/.|games/(?:cards|glowgrid|sliding-numbers)(?:/|$)).*)', 'headers': _h(('Content-Security-Policy', APEX_CSP))},
+        {'source': '/work/(.+)', 'headers': _h(('Content-Security-Policy', WORK_CSP))},
+        {'source': '/games/' + GAMES_RE, 'headers': _h(('Content-Security-Policy', GAME_CSP), ('Access-Control-Allow-Origin', ACAO_SELF))},
+        {'source': '/games/' + GAMES_RE + '/(.*)', 'headers': _h(('Content-Security-Policy', GAME_CSP))},
+        {'source': '/', 'headers': _h(('Access-Control-Allow-Origin', ACAO_SELF))},
+        {'source': '/((?!assets/|shop|games/|work/)[^.]+)', 'headers': _h(('Access-Control-Allow-Origin', ACAO_SELF))},
+        {'source': '/assets/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=604800'}]},
+    ]
+
 
 def build_vercel():
     """vercel.json for the buttsstudios.com project. No redirects (no forwarding); clean paths are served by the
@@ -121,7 +150,7 @@ def build_vercel():
     return {
         'cleanUrls': False,
         'trailingSlash': False,
-        'headers': [{'source': '/assets/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=604800'}]}],
+        'headers': build_headers(),
         'rewrites': rewrites,
     }
 

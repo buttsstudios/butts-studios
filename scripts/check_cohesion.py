@@ -68,7 +68,7 @@ def main():
                 problems.append('%s: header nav %s, want Releases · Work · Shop' % (rel, ' · '.join(l for _, l in links)))
         if f:
             cols = [(h, re.findall(r'<a href="([^"]+)"[^>]*>([^<]+)</a>', body))
-                    for h, body in re.findall(r'<nav class="ff-col[^"]*" aria-label="[^"]+"><h4>([^<]+)</h4>(.*?)</nav>', f.group(0), re.S)]
+                    for h, body in re.findall(r'<nav class="ff-col[^"]*" aria-label="[^"]+"><h2 class="ff-h">([^<]+)</h2>(.*?)</nav>', f.group(0), re.S)]
             if cols != FOOT_WANT:
                 problems.append('%s: footer columns %s, want Releases · Studio · Shop' % (rel, [c for c, _ in cols]))
         for m in RETIRED_LINK.finditer(s):

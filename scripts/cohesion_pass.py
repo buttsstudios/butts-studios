@@ -17,8 +17,8 @@ import re
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 SITE = os.path.join(ROOT, 'site')
 
-FOOT_CONTACT_OLD = re.compile(r'<div class="ff-col"><h4>Contact</h4><a href="mailto:hello@buttsstudios\.com">hello@buttsstudios\.com</a>')
-FOOT_CONTACT_NEW = '<div class="ff-col"><h4>Contact</h4><a href="/contact">Contact</a>'
+FOOT_CONTACT_OLD = re.compile(r'<div class="ff-col"><h2 class="ff-h">Contact</h2><a href="mailto:hello@buttsstudios\.com">hello@buttsstudios\.com</a>')
+FOOT_CONTACT_NEW = '<div class="ff-col"><h2 class="ff-h">Contact</h2><a href="/contact">Contact</a>'
 
 BOOKS_HOSTS = '<span class="bs-sub-hosts"><a href="/titles/us-against-the-world">Us Against the World</a><a href="/titles/talon">Talon</a><a href="/titles/the-signal">The Signal</a></span>'
 VIDEO_HOSTS = '<span class="bs-sub-hosts"><a href="/channels">The Channels</a><a href="/titles/the-little-things">The Little Things</a><a href="/video/film">Film</a><a href="/video/animation">Animation</a></span>'
@@ -80,7 +80,7 @@ def main():
     gen = os.path.join(ROOT, 'scripts', 'build_portfolio_pages.py')
     g = open(gen, encoding='utf-8').read()
     h = g.replace('<a href="https://store.buttsstudios.com">Store</a>', '<a href="/shop">Store</a>')
-    h = h.replace('<div class="ff-col"><h4>Contact</h4><a href="mailto:hello@buttsstudios.com">hello@buttsstudios.com</a>', FOOT_CONTACT_NEW)
+    h = h.replace('<div class="ff-col"><h2 class="ff-h">Contact</h2><a href="mailto:hello@buttsstudios.com">hello@buttsstudios.com</a>', FOOT_CONTACT_NEW)
     h = h.replace('<a class="btn" href="mailto:hello@buttsstudios.com" style="color:var(--gold)">hello@buttsstudios.com</a>',
                   '<a class="btn" href="/contact?topic=partnerships" style="color:var(--gold)">Start a project</a>')
     if 'rel="canonical" href="https://buttsstudios.com/portfolio/{slug}"' not in h:

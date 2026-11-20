@@ -20,11 +20,11 @@ SITE = os.path.join(ROOT, 'site')
 STUDIO_PAGES = {'index.html', 'how-we-work.html', 'contact.html'}
 WORK_PAGES = {'work.html', 'books.html', 'video.html', 'games.html', 'channels.html'}
 
-FOOT_COLS = ('<nav class="ff-col" aria-label="Work"><h4>Work</h4><a href="/work">All work</a><a href="/books">Books</a>'
+FOOT_COLS = ('<nav class="ff-col" aria-label="Work"><h2 class="ff-h">Work</h2><a href="/work">All work</a><a href="/books">Books</a>'
              '<a href="/video">Video</a><a href="/games">Games</a></nav>\n'
-             '    <nav class="ff-col" aria-label="Studio"><h4>Studio</h4><a href="/how-we-work">How we work</a>'
+             '    <nav class="ff-col" aria-label="Studio"><h2 class="ff-h">Studio</h2><a href="/how-we-work">How we work</a>'
              '<a href="/contact">Contact</a><a href="https://www.instagram.com/buttsstudios/" target="_blank" rel="noopener">Instagram</a></nav>\n'
-             '    <!--ff-shop--><nav class="ff-col ff-shop" aria-label="Shop"><h4>Shop</h4><a href="/shop">Shop</a></nav><!--/ff-shop-->')
+             '    <!--ff-shop--><nav class="ff-col ff-shop" aria-label="Shop"><h2 class="ff-h">Shop</h2><a href="/shop">Shop</a></nav><!--/ff-shop-->')
 FOOT_RE = re.compile(r'<nav class="ff-col" aria-label="Work">.*?(?=\n  </div>\n  <div class="wrap ff-base">)', re.S)
 NAV_LINKS_RE = re.compile(r'(<header class="wrap site-head">.*?</button>)(.*?)(\n  </nav>\n</header>)', re.S)
 

@@ -166,7 +166,8 @@ if __name__ == '__main__':
         moved = stage_pages(stage)
         print('staged %d pages as <clean>/index.html' % len(moved))
     if '--write-sitemap' in sys.argv:
-        urls = sorted(set(page_map().values()) | {'/games/%s' % g for g in GAMES} | {'/shop'})
+        # R1119-HQ4-STUDIOS-36 (2026-11-20): the generated portfolio item pages are noindex, so they stay out of the sitemap while they are.
+        urls = sorted(set(u for u in page_map().values() if not u.startswith('/portfolio/')) | {'/games/%s' % g for g in GAMES} | {'/shop'})
         body = ''.join('  <url><loc>https://buttsstudios.com%s</loc></url>\n' % u for u in urls)
         with open(os.path.join(SITE, 'sitemap.xml'), 'w') as fh:
             fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + '</urlset>\n')

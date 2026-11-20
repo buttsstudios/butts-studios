@@ -32,6 +32,12 @@ for loc in locs:
         continue
     pages.append((loc, f))
 
+# R1119-HQ4-STUDIOS-36: the noindex portfolio item pages are not in the sitemap, but they stay under this gate.
+_seen = {l for l, _ in pages}
+for f in sorted((SITE / "portfolio").glob("*.html")):
+    if "/portfolio/" + f.stem not in _seen:
+        pages.append(("/portfolio/" + f.stem, f))
+
 titles, descs, canons = Counter(), Counter(), Counter()
 for loc, f in pages:
     s = f.read_text()

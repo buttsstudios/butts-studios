@@ -2,6 +2,7 @@
 :root {
   /* light (default): warm paper, ink type */
   --gold: #E8B521;       /* logo type */
+  --gold-text: #856100;  /* gold as text on paper: 4.8:1 on --bg (R1119-HQ4-STUDIOS-51); dark theme keeps the logo gold */
   --bg: #F1ECE2;         /* paper */
   --fg: #050707;         /* logo blob ink */
   --surface: #E6DFD1;
@@ -21,12 +22,14 @@
 /* dark: true black ground; follows the system unless the toggle picks a side */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    --gold-text: #E8B521;
     --bg: #000000; --fg: #EDE7DB; --surface: #121110; --muted: #9A948A; --line: #2B2824;
     --band: #0C0C0B; --band-fg: #EDE7DB; --band-muted: #8F897F; --band-body: #CFC9BD; --band-edge: #1F1D1A;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
+  --gold-text: #E8B521;
   --bg: #000000; --fg: #EDE7DB; --surface: #121110; --muted: #9A948A; --line: #2B2824;
   --band: #0C0C0B; --band-fg: #EDE7DB; --band-muted: #8F897F; --band-body: #CFC9BD; --band-edge: #1F1D1A;
   color-scheme: dark;
@@ -67,6 +70,9 @@ a { color: inherit; }
   width: 34px; height: 34px; display: inline-grid; place-items: center; padding: 0;
 }
 .theme-toggle:hover { border-color: var(--fg); }
+/* 44px hit area without changing the 34px look (R1119-HQ4-STUDIOS-56) */
+.theme-toggle, .menu-toggle { position: relative; }
+.theme-toggle::after, .menu-toggle::after { content: ""; position: absolute; inset: -5px; }
 .theme-toggle svg { width: 16px; height: 16px; }
 .theme-toggle .moon { display: none; }
 :root[data-theme="dark"] .theme-toggle .sun { display: none; }
@@ -94,7 +100,7 @@ h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: -.02em; }
 
 /* ---------- hero ---------- */
 .hero { padding-block: clamp(48px, 10vw, 120px) clamp(40px, 7vw, 80px); border-bottom: 1px solid var(--line); }
-.hero .display .gold { color: var(--gold); -webkit-text-stroke: 0; }
+.hero .display .gold { color: var(--gold-text); -webkit-text-stroke: 0; }
 .hero-row { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; margin-top: 40px; }
 .hero-meta { font-size: 14px; color: var(--muted); display: grid; gap: 4px; }
 .hero-meta strong { color: var(--fg); font-weight: 600; }
@@ -209,6 +215,7 @@ a.title-row:hover { background: var(--surface); }
   .site-head nav { gap: 10px; }
   .site-head nav a { font-size: 11px; letter-spacing: .03em; }
   .theme-toggle { width: 30px; height: 30px; }
+  .theme-toggle::after, .menu-toggle::after { inset: -7px; }
 }
 
 /* ---------- the channels mark (2x2 blocks; inverts with the theme) ---------- */

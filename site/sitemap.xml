@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://buttsstudios.com/</loc></url>
-  <url><loc>https://buttsstudios.com/books</loc></url>
   <url><loc>https://buttsstudios.com/channels</loc></url>
   <url><loc>https://buttsstudios.com/contact</loc></url>
   <url><loc>https://buttsstudios.com/games</loc></url>
@@ -14,12 +13,5 @@
   <url><loc>https://buttsstudios.com/releases</loc></url>
   <url><loc>https://buttsstudios.com/shop</loc></url>
   <url><loc>https://buttsstudios.com/terms</loc></url>
-  <url><loc>https://buttsstudios.com/titles/talon</loc></url>
-  <url><loc>https://buttsstudios.com/titles/the-little-things</loc></url>
-  <url><loc>https://buttsstudios.com/titles/the-signal</loc></url>
-  <url><loc>https://buttsstudios.com/titles/us-against-the-world</loc></url>
-  <url><loc>https://buttsstudios.com/video</loc></url>
-  <url><loc>https://buttsstudios.com/video/animation</loc></url>
-  <url><loc>https://buttsstudios.com/video/film</loc></url>
   <url><loc>https://buttsstudios.com/work</loc></url>
 </urlset>

@@ -131,8 +131,8 @@ def main():
         problems.append('vercel.json: no X-Robots-Tag noindex rule matching both hidden paths')
     for pth in PAGES:  # the rule must not leak onto public pages
         for h in cfg.get('headers', []):
-            if any(x['key'] == 'X-Robots-Tag' for x in h['headers']) and re.fullmatch(h['source'], '/books'):
-                problems.append('X-Robots-Tag rule matches the public /books')
+            if any(x['key'] == 'X-Robots-Tag' for x in h['headers']) and re.fullmatch(h['source'], '/games'):
+                problems.append('X-Robots-Tag rule matches the public /games')
         break
 
     # logos untouched

@@ -106,6 +106,9 @@ def page_map():
 HIDDEN_PATHS = ['/labs/preserve-one', '/labs/electronics']
 HIDDEN_SOURCE = '/labs/(preserve-one|electronics)(/.*)?'
 HIDDEN_ROBOTS = 'noindex, nofollow, noarchive'
+# Hidden kinds (2026-11-21, R1121-STUDIOS-HIDE-BOOKS-FILM; list in scripts/hidden_kinds.py): STAY in STATIC_PAGES (served 200) but are
+# unlinked, out of the sitemap and noindex (meta + this header). To show one again: drop it from hidden_kinds.HIDDEN and re-link it.
+HIDDEN_KINDS_SOURCE = '/(books|video|video/film|video/animation|titles/(talon|the-signal|us-against-the-world|the-little-things))'
 
 SHOP_ORIGIN = 'https://shop-buttsstudios.vercel.app'
 
@@ -136,6 +139,7 @@ def build_headers():
         {'source': '/', 'headers': _h(('Access-Control-Allow-Origin', ACAO_SELF))},
         {'source': '/((?!assets/|shop|games/|work/)[^.]+)', 'headers': _h(('Access-Control-Allow-Origin', ACAO_SELF))},
         {'source': '/assets/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=604800'}]},
+        {'source': HIDDEN_KINDS_SOURCE, 'headers': _h(('X-Robots-Tag', HIDDEN_ROBOTS))},
         {'source': HIDDEN_SOURCE, 'headers': _h(('X-Robots-Tag', HIDDEN_ROBOTS))},
     ]
 

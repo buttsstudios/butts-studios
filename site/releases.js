@@ -1,8 +1,8 @@
 // Releases page filter (2026-11-02). /releases shows the studio's own titles; the kind filter is #all, #books, #video,
-// #games (state in the hash): #all shows one section per kind (books, video, games), a kind shows only its section. #current and #originals show everything; #client, #commissions, #design and #web belong to /work. Without this script the page shows every title and the filter stays hidden.
+// #games (state in the hash): #all shows one section per kind (video, games), a kind shows only its section. #current and #originals show everything; #client, #commissions, #design and #web belong to /work. Without this script the page shows every title and the filter stays hidden.
 (function () {
   var MOVED = ['client', 'commissions', 'design', 'web'];
-  var TYPES = ['books', 'video', 'games'];
+  var TYPES = ['video', 'games'];
   var h = (location.hash || '').slice(1).split(/[\/&]/).pop();
   if (MOVED.indexOf(h) >= 0) { location.replace('/work'); return; }
   var root = document.querySelector('.wk');

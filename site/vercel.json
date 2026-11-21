@@ -95,6 +95,15 @@
       ]
     },
     {
+      "source": "/(books|video|video/film|video/animation|titles/(talon|the-signal|us-against-the-world|the-little-things))",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    },
+    {
       "source": "/labs/(preserve-one|electronics)(/.*)?",
       "headers": [
         {

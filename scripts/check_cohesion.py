@@ -10,7 +10,7 @@ Proves, over every site page (archived client originals under site/work/ excepte
 - CSS rules: border-radius <= 4px (50% only on round elements), no one-sided accent stripes (2px+ single-edge borders);
 - /contact exists and is in the URL map and sitemap.
 - header exactly Releases · Work · Shop (no About tab; the logo is home; Principal 2026-11-03) (Principal 2026-11-02; no Partnerships/Services tab, a Shop tab on every page);
-  footer Releases · Studio · Shop; /releases has the four filters (All, Books, Video, Games) with hash anchors and no Runwae/GLB;
+  footer Releases · Studio · Shop; /releases has the three filters (All, Video, Games) with hash anchors and no Runwae/GLB;
   no page (archives included) links a retired page (/titles, /portfolio, /partnerships, /slate, /titles/runwae-and-glb).
 
   python3 scripts/check_cohesion.py      # exit 1 on any problem
@@ -29,10 +29,11 @@ GLB_OK = {'work.html', 'titles/the-little-things.html'}
 # 2026-11-02 (Principal: "releases (internal) and work (clients)"): header Releases · Work · Shop; /releases filters;
 # retired pages 404 and are never linked.
 NAV_WANT = [('/releases', 'Releases'), ('/work', 'Work'), ('/shop', 'Shop')]
-FOOT_WANT = [('Releases', [('/releases', 'All releases'), ('/books', 'Books'), ('/video', 'Video'), ('/games', 'Games')]),
+FOOT_WANT = [('Releases', [('/releases', 'All releases'), ('/games', 'Games')]),
              ('Studio', [('/work', 'Work'), ('/how-we-work', 'How we work'), ('/contact', 'Contact'), ('https://www.instagram.com/buttsstudios/', 'Instagram')]),
              ('Shop', [('/shop', 'Shop')])]
-RELEASE_FILTERS = [('#all', 'All'), ('#books', 'Books'), ('#video', 'Video'), ('#games', 'Games')]
+# 2026-11-21: books/comics/film hidden (scripts/hidden_kinds.py); /releases keeps Video (The Channels) and Games.
+RELEASE_FILTERS = [('#all', 'All'), ('#video', 'Video'), ('#games', 'Games')]
 RETIRED_LINK = re.compile(r'href="(?:https://buttsstudios\.com)?(/titles|/portfolio|/partnerships[^"]*|/slate[^"]*|/titles/runwae-and-glb[^"]*|/portfolio\.html|/partnerships\.html)"')
 
 

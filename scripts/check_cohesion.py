@@ -26,12 +26,13 @@ import url_map as U  # noqa: E402
 SITE = U.SITE
 HOSTS = set(U.RETIRED_HOSTS) | set(getattr(U, 'PENDING_REMOVAL_HOSTS', []))
 GLB_OK = {'work.html', 'titles/the-little-things.html'}
+# 2026-11-21: books/novels/film/comic/animation HIDDEN (DECISIONS 2026-11-21): out of footer/filters; pages kept + noindex.
 # STUDIOS-WORK-PAGE-1 (2026-10-28): header Studio · Work · Shop; /work filters; retired pages 404 and are never linked.
 NAV_WANT = [('/', 'Studio'), ('/work', 'Work'), ('/shop', 'Shop')]
-FOOT_WANT = [('Work', [('/work', 'All work'), ('/books', 'Books'), ('/video', 'Video'), ('/games', 'Games')]),
+FOOT_WANT = [('Work', [('/work', 'All work'), ('/games', 'Games')]),
              ('Studio', [('/how-we-work', 'How we work'), ('/contact', 'Contact'), ('https://www.instagram.com/buttsstudios/', 'Instagram')]),
              ('Shop', [('/shop', 'Shop')])]
-WORK_FILTERS = [('#all', 'All'), ('#current', 'Current work'), ('#books', 'Books'), ('#video', 'Video'), ('#games', 'Games'),
+WORK_FILTERS = [('#all', 'All'), ('#current', 'Current work'), ('#video', 'Video'), ('#games', 'Games'),
                 ('#client', 'Client work'), ('#design', 'Design')]
 RETIRED_LINK = re.compile(r'href="(?:https://buttsstudios\.com)?(/titles|/portfolio|/partnerships[^"]*|/slate[^"]*|/titles/runwae-and-glb[^"]*|/portfolio\.html|/partnerships\.html)"')
 

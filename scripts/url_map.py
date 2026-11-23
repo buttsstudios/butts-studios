@@ -109,12 +109,28 @@ HIDDEN_ROBOTS = 'noindex, nofollow, noarchive'
 
 SHOP_ORIGIN = 'https://shop-buttsstudios.vercel.app'
 
-# R1119-HQ4-STUDIOS-47 (2026-11-20): security headers. Same CSP family as the GLB/Runwae shops. 'unsafe-inline' for scripts and
+# R1119-HQ4-STUDIOS-47 (2026-11-20): security headers. Same CSP family as the GLB/Runwae shops. inline scripts are allowed by hash (R1119-HQ4-STUDIOS-103); 'unsafe-inline' remains for the game pages (Next bootstraps + onclick handlers) and for
 # styles: the pages carry an inline theme snippet and the Next game builds inline their bootstrap; no nonce/hash pipeline yet.
 # HSTS: includeSubDomains WITHOUT preload (preload only once every subdomain is confirmed https-only).
 HSTS = 'max-age=63072000; includeSubDomains'
-APEX_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; form-action 'self' https://checkout.stripe.com https://buy.stripe.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
-GAME_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://*.stripe.com; media-src 'self' data: blob:; connect-src 'self' https://api.stripe.com https://*.googleapis.com https://*.firebaseio.com; frame-src https://js.stripe.com https://hooks.stripe.com https://checkout.stripe.com; form-action 'self' https://checkout.stripe.com https://buy.stripe.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+
+def inline_script_hashes():
+    """R1119-HQ4-STUDIOS-103: CSP hashes of every executable inline <script> on the pages that carry APEX_CSP
+    (all of site/ except work/ subpages, which carry WORK_CSP). Replaces 'unsafe-inline' for scripts."""
+    import base64, glob, hashlib, os, re
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
+    out = set()
+    for f in glob.glob(os.path.join(root, '**', '*.html'), recursive=True):
+        if os.sep + 'work' + os.sep in os.path.relpath(f, root).join([os.sep, '']):
+            continue
+        for m in re.finditer(r'<script\b([^>]*)>(.*?)</script>', open(f, encoding='utf-8').read(), re.S):
+            if 'src=' in m.group(1) or 'application/ld+json' in m.group(1):
+                continue
+            out.add("'sha256-%s'" % base64.b64encode(hashlib.sha256(m.group(2).encode('utf-8')).digest()).decode())
+    return ' '.join(sorted(out))
+
+APEX_CSP = "default-src 'self'; script-src 'self' %s; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; form-action 'self' https://checkout.stripe.com https://buy.stripe.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'" % inline_script_hashes()
+GAME_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://*.stripe.com; media-src 'self' data: blob:; connect-src 'self' https://api.stripe.com https://*.googleapis.com https://*.firebaseio.com; frame-src https://checkout.stripe.com; form-action 'self' https://checkout.stripe.com https://buy.stripe.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
 WORK_CSP = "frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
 GAMES_RE = '(cards|glowgrid|sliding-numbers)'
 ACAO_SELF = 'https://buttsstudios.com'
@@ -133,6 +149,8 @@ def build_headers():
         {'source': '/work/(.+)', 'headers': _h(('Content-Security-Policy', WORK_CSP))},
         {'source': '/games/' + GAMES_RE, 'headers': _h(('Content-Security-Policy', GAME_CSP), ('Access-Control-Allow-Origin', ACAO_SELF))},
         {'source': '/games/' + GAMES_RE + '/(.*)', 'headers': _h(('Content-Security-Policy', GAME_CSP))},
+        # R1119-HQ4-STUDIOS-101: static HTML/JS/policy pages never send ACAO *; APIs (api/) send none.
+        {'source': '/((?!api/)(?!games/[^/]+/api/).*)', 'headers': _h(('Access-Control-Allow-Origin', ACAO_SELF))},
         {'source': '/', 'headers': _h(('Access-Control-Allow-Origin', ACAO_SELF))},
         {'source': '/((?!assets/|shop|games/|work/)[^.]+)', 'headers': _h(('Access-Control-Allow-Origin', ACAO_SELF))},
         {'source': '/assets/(.*)', 'headers': [{'key': 'Cache-Control', 'value': 'public, max-age=604800'}]},

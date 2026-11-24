@@ -1,7 +1,19 @@
 {
   "_note": "R1119-HQ4-STUDIOS-107. Real last-content-change dates for URLs served from other Vercel projects through the proxy rewrites. Source = last git commit touching content files of that repo; update when that project ships a content change.",
-  "/games/glowgrid": {"lastmod": "2026-11-23", "source": "glb-game nonbz/studios-hq4-104-108-20261124 37195e4 (index.html restore input)"},
-  "/games/cards": {"lastmod": "2026-11-23", "source": "buttsstudios/butts-cards nonbz/studios-hq4-104-108-20261124 dbbd1fc (daily date client-side)"},
-  "/games/sliding-numbers": {"lastmod": "2026-11-23", "source": "buttsstudios/butts-puzzle nonbz/studios-hq4-104-108-20261124 cfdbf01 (input size, daily date)"},
-  "/shop": {"lastmod": "2026-11-23", "source": "mdo3d storefront nonbz/studios-hq4-104-108-20261124 545a8ca (waitlist input size)"}
+  "/games/glowgrid": {
+    "lastmod": "2026-11-23",
+    "source": "glb-game nonbz/studios-hq4-104-108-20261124 37195e4 (index.html restore input)"
+  },
+  "/games/cards": {
+    "lastmod": "2026-11-20",
+    "source": "buttsstudios/butts-cards main 5775453 (last content commit of the live deployment; bump to the date of nonbz/studios-hq4-104-108-20261124 dbbd1fc once that ships)"
+  },
+  "/games/sliding-numbers": {
+    "lastmod": "2026-11-20",
+    "source": "buttsstudios/butts-puzzle main 9e86f99 (last content commit of the live deployment; bump once nonbz/studios-hq4-104-108-20261124 cfdbf01 ships)"
+  },
+  "/shop": {
+    "lastmod": "2026-11-23",
+    "source": "mdo3d storefront nonbz/studios-hq4-104-108-20261124 545a8ca (waitlist input size)"
+  }
 }

@@ -222,7 +222,21 @@ if __name__ == '__main__':
     if '--write-sitemap' in sys.argv:
         # R1119-HQ4-STUDIOS-36 (2026-11-20): the generated portfolio item pages are noindex, so they stay out of the sitemap while they are.
         urls = sorted(set(u for u in page_map().values() if not u.startswith('/portfolio/')) | {'/games/%s' % g for g in GAMES} | {'/shop'})
-        body = ''.join('  <url><loc>https://buttsstudios.com%s</loc></url>\n' % u for u in urls)
+        # R1119-HQ4-STUDIOS-107: <lastmod> on every URL, from real change dates only (never invented, never today's date by default).
+        # Apex pages: date of the last git commit that touched the page file. Games and /shop live in other repos: their dates come
+        # from scripts/lastmod_external.json (last content commit of that repo, source recorded beside each date).
+        import subprocess
+        ext = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lastmod_external.json')))
+        by_url = {u: f for f, u in page_map().items()}
+
+        def lastmod(u):
+            if u in ext:
+                return ext[u]['lastmod']
+            out = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', os.path.join(SITE, by_url[u])], capture_output=True, text=True, cwd=SITE).stdout.strip()
+            if not out:
+                raise SystemExit('no git date for %s: refusing to invent a lastmod' % u)
+            return out
+        body = ''.join('  <url><loc>https://buttsstudios.com%s</loc><lastmod>%s</lastmod></url>\n' % (u, lastmod(u)) for u in urls)
         with open(os.path.join(SITE, 'sitemap.xml'), 'w') as fh:
             fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + '</urlset>\n')
         with open(os.path.join(SITE, 'robots.txt'), 'w') as fh:

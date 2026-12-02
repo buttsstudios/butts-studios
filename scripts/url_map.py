@@ -11,6 +11,7 @@ scripts/check_url_map.py proves every LEGACY_PATHS entry 404s and that vercel.js
 """
 import glob
 import os
+import re
 
 SITE = os.path.normpath(os.environ.get('STUDIOS_SITE') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site'))
 
@@ -127,9 +128,9 @@ def inline_script_hashes():
             if 'src=' in m.group(1) or 'application/ld+json' in m.group(1):
                 continue
             out.add("'sha256-%s'" % base64.b64encode(hashlib.sha256(m.group(2).encode('utf-8')).digest()).decode())
-    return ' '.join(sorted(out))
+    return sorted(out)
 
-APEX_CSP = "default-src 'self'; script-src 'self' %s; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; form-action 'self' https://checkout.stripe.com https://buy.stripe.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'" % inline_script_hashes()
+APEX_CSP = "default-src 'self'; script-src 'self' %s; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; form-action 'self' mailto: https://checkout.stripe.com https://buy.stripe.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'" % ' '.join(inline_script_hashes())
 GAME_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://*.stripe.com; media-src 'self' data: blob:; connect-src 'self' https://api.stripe.com https://*.googleapis.com https://*.firebaseio.com; frame-src https://checkout.stripe.com; form-action 'self' https://checkout.stripe.com https://buy.stripe.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
 WORK_CSP = "frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
 GAMES_RE = '(cards|glowgrid|sliding-numbers)'

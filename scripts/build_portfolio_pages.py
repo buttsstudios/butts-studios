@@ -185,7 +185,10 @@ HEAD = '''<!doctype html>
 <link rel="canonical" href="https://buttsstudios.com/portfolio/{slug}">
 <meta property="og:url" content="https://buttsstudios.com/portfolio/{slug}">
 <meta property="og:image" content="https://buttsstudios.com/{ogimg}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://buttsstudios.com/{ogimg}">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -280,7 +283,7 @@ def build():
         tagline = c.get('tagline') or re.sub(r'<[^>]+>', '', info['desc'])
         visit = (f'<a class="open-site" href="{info["url"]}" target="_blank" rel="noopener">Visit ↗</a>' if info['live'] else '')
 
-        ogimg = f'assets/portfolio/mockup-{slug}.webp'
+        ogimg = f'assets/og/portfolio-{slug}.jpg'  # 1200x630 card made by make_studios_cards.py
         if not os.path.exists(os.path.join(SITE, ogimg)):
             ogimg = 'assets/og-default.png'
         out = [HEAD.format(title=E(name), desc=E(f'{name}: {tagline} Designed by Butts Studios.'), slug=slug, ogimg=ogimg)]

@@ -183,7 +183,7 @@ def build():
     links += [f'<a href="#{t}" data-type="{t}">{label} <small>{sum(1 for i in items if i["type"] == t)}</small></a>'
               for t, label in TYPES]
     targets = "".join(f'<span class="wk-t" id="{c}"></span>' for c in ["all", "books", "video", "games"])
-    how = (SOURCES / "how-it-works.html").read_text()
+    how = ""  # no "read early / working version" section: nothing is sold as a working version (SITES1210)
     groups = "\n".join(
         f'    <div class="wk-group" id="{t}-group" data-type="{t}">\n'
         f'      <div class="wk-group-h"><h2>{GROUP_HEAD[t][0]}</h2><p>{GROUP_HEAD[t][1]}</p></div>\n'
@@ -194,7 +194,7 @@ def build():
     <p class="eyebrow">Releases</p>
     <h1 class="display">Our own <span class="gold">releases</span>.</h1>
     <div class="hero-row">
-      <p class="lede">Books, comics, video and games written, drawn and built here. Each one shows how far along it is, from Development to Released.</p>
+      <p class="lede">Books, comics, video and games written, drawn and built here.</p>
     </div>
   </section>
 

@@ -100,8 +100,8 @@ def film(head, header, footer):
                   'Butts Studios Film: short films, music videos and brand films, shot and cut at the studio.', '/video/film')
     body = '\n\n'.join([
         hero('Butts Studios · Video', 'Film', 'Short films, music videos and brand films, shot and cut at the studio.',
-             [('4', 'kinds of work'), ('Reel 01', 'coming soon')]),
-        screen('BUTTS STUDIOS FILM', 'REEL 01', 'Reel 01 · Coming soon', 'The first reel goes up here when it is cut.',
+             [('4', 'kinds of work')]),
+        screen('BUTTS STUDIOS FILM', 'REEL 01', 'Butts Studios Film', 'Short films, music videos and brand films.',
                [('#make', 'What we make'), ('#work-with-us', 'Work with us'), ('/video', 'Video front page')]),
         '  <section class="wrap section" id="make">\n    <div class="section-head"><h2>What we make</h2><p>Four kinds of work, from the first idea to the final file.</p></div>\n'
         '    <div class="slate">\n' + rows([
@@ -117,9 +117,9 @@ def film(head, header, footer):
               '/contact?topic=projects', 'Start a film').replace('<section class="ink section">', '<section class="ink section" id="work-with-us">'),
         '  <section class="wrap section">\n    <div class="section-head"><h2>Also on Video</h2><p>The rest of the video slate.</p></div>\n    <div class="slate">\n'
         '      <a class="title-row" href="/channels"><span class="no">01</span><div><h3>The Channels</h3><div class="kind">YouTube · Five channels</div></div>'
-        '<p class="logline">A small network of channels built to run on a schedule.<span class="more">Read more →</span></p><div class="stage"><span class="stage-label">Pre-production</span><span class="stage-note">First episodes in draft</span></div></a>\n'
+        '<p class="logline">A small network of channels built to run on a schedule.<span class="more">Read more →</span></p></a>\n'
         '      <a class="title-row" href="/video/animation"><span class="no">02</span><div><h3>Butts Studios Animation</h3><div class="kind">Animated shorts · Motion</div></div>'
-        '<p class="logline">Hand-drawn shorts and motion work. The first series is The Little Things.<span class="more">Read more →</span></p><div class="stage"><span class="stage-label">Development</span><span class="stage-note">First shorts in development</span></div></a>\n'
+        '<p class="logline">Hand-drawn shorts and motion work. The first series is The Little Things.<span class="more">Read more →</span></p></a>\n'
         '    </div>\n  </section>',
     ])
     return doc('video', h, header, footer, body, subnav('video', VIDEO_HOSTS))
@@ -137,10 +137,10 @@ def animation(head, header, footer):
         hero('Butts Studios · Video', 'Animation', 'Hand-drawn shorts and motion work. The first series is The Little Things.',
              [('1', 'shorts series'), ('4', 'first shorts in development')]),
         '  <section class="wrap section">\n    <figure class="work" style="margin:0">\n      <div class="frame contain" style="aspect-ratio:1080/530"><img src="/assets/little-things.jpg" alt="Three chalk-line characters on black: a round-headed one, a surprised one with a long neck, and an egg-shaped one" style="object-fit:cover;height:100%"></div>\n    </figure>\n  </section>',
-        '  <section class="wrap section">\n    <div class="section-head"><h2>The Little Things</h2><p>Animated shorts · Wordless · 30–60 s. Four shorts, each one small act. They go up here as they are finished.</p></div>\n'
+        '  <section class="wrap section">\n    <div class="section-head"><h2>The Little Things</h2><p>Animated shorts · Wordless · 30–60 s. Four shorts, each one small act. </p></div>\n'
         '    <div class="slate">\n' + '\n'.join(
             '      <a class="title-row" href="/titles/the-little-things"><span class="no">%02d</span><div><h3>%s</h3><div class="kind">Short %02d · The Little Things</div></div>'
-            '<p class="logline">%s<span class="more">Read more →</span></p><div class="stage"><span class="stage-label">Development</span><span class="stage-bar"><i class="now"></i><i></i><i></i><i></i></span><span class="stage-note">Coming soon</span></div></a>'
+            '<p class="logline">%s<span class="more">Read more →</span></p></a>'
             % (i, E(n), i, E(l)) for i, (n, l) in enumerate(shorts, 1)) + '\n    </div>\n  </section>',
         '  <section class="wrap section">\n    <div class="section-head"><h2>What we make</h2><p>The same hand, for your project.</p></div>\n    <div class="slate">\n' + rows([
             ('Character animation', 'Hand-drawn 2D characters, animated in the line they were drawn in.', '2D', 'Drawn and animated by hand'),
@@ -158,14 +158,13 @@ def animation(head, header, footer):
 
 def signal(head, header, footer):
     h = page_head(head, 'The Signal · Butts Studios',
-                  'The Signal, a novel series by Latarence Butts. Book one is being written at Butts Studios.', '/titles/the-signal',
+                  'The Signal, a novel series by Latarence Butts.', '/titles/the-signal',
                   section_css=False)
     body = '''  <div class="wrap">
   <section class="t-hero">
     <p class="eyebrow">Books · Novel series</p>
     <h1 class="display" style="font-size:clamp(44px,8vw,112px)">The Signal</h1>
     <div class="t-hero-meta">
-      <p class="stage-badge">Book one in progress</p>
       <p class="kind">Novel series · Latarence Butts</p>
     </div>
   </section>
@@ -177,21 +176,12 @@ def signal(head, header, footer):
       <blockquote class="excerpt">"The signal arrived at 3:47 AM on a Tuesday, as most world-changing events do—without ceremony, without warning. It was not a message from the stars, but something far more unsettling: a message from ourselves, sent from a future that no longer existed."<cite>Chapter One</cite></blockquote>
 
       <h2>The series</h2>
-      <p><b>Book one, The Signal.</b> The discovery that changes everything. A signal from the void carries the secrets of a civilization that transcended death itself. Being written now.</p>
-      <p><b>Next in the series.</b> The books that follow The Signal are coming soon.</p>
+      <p><b>Book one, The Signal.</b> The discovery that changes everything. A signal from the void carries the secrets of a civilization that transcended death itself.</p>
     </article>
 
     <aside>
-      <div class="offer">
-        <p class="stage-badge">Book one in progress</p>
-        <p class="eyebrow">Updates</p>
-        <h3>Chapters and release dates</h3>
-        <p class="offer-stage">Ask for updates on the contact page and we add you to the list for new chapters and the release date.</p>
-        <a class="btn" style="margin-top:6px" href="/contact?topic=updates">Get updates</a>
-      </div>
       <dl>
         <div><dt>Format</dt><dd>Novel series</dd></div>
-        <div><dt>Stage</dt><dd>Book one in progress</dd></div>
         <div><dt>Author</dt><dd>Latarence Butts</dd></div>
       </dl>
     </aside>

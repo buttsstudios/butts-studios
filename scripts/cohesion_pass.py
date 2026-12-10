@@ -49,16 +49,14 @@ def edit(rel, s):
     if rel == 'books.html':
         s = re.sub(r'<span class="bs-sub-hosts">.*?</span></nav>', BOOKS_HOSTS + '</nav>', s, count=1, flags=re.S)
         s = s.replace('<a class="cover-card" href="https://novels.buttsstudios.com" target="_blank" rel="noopener">', '<a class="cover-card" href="/titles/the-signal">')
-        s = s.replace('<b>The Signal</b> · Novel series ↗', '<b>The Signal</b> · Novel series · Book one in progress')
+        s = s.replace('<b>The Signal</b> · Novel series ↗', '<b>The Signal</b> · Novel series')
         s = s.replace('<a class="title-row" href="https://novels.buttsstudios.com" target="_blank" rel="noopener">', '<a class="title-row" href="/titles/the-signal">')
-        s = s.replace('the books after it are coming soon.<span class="more">Open ↗</span>', 'the books after it are coming soon.<span class="more">Read more →</span>')
-        s = s.replace('<span class="row-offer">Series site</span>', '<span class="row-offer">Updates by email</span>')
+        s = s.replace('<span class="row-offer">Series site</span>', '')
     if rel == 'video.html':
         s = re.sub(r'<span class="bs-sub-hosts">.*?</span></nav>', VIDEO_HOSTS + '</nav>', s, count=1, flags=re.S)
         s = s.replace('<a href="https://film.buttsstudios.com" target="_blank" rel="noopener"><span>03</span> Butts Studios Film ↗</a>',
                       '<a href="/video/film"><span>03</span> Butts Studios Film</a>')
         s = s.replace('<a class="title-row" href="https://film.buttsstudios.com" target="_blank" rel="noopener">', '<a class="title-row" href="/video/film">')
-        s = s.replace('First reels coming soon.<span class="more">Open ↗</span>', 'First reels coming soon.<span class="more">Read more →</span>')
         s = s.replace('<span class="row-offer">Studio site</span>', '<span class="row-offer">Commissions</span>')
         if 'href="/video/animation">\n        <span class="no">04' not in s:
             s = re.sub(r'(<a class="title-row" href="/video/film">.*?</a>\n)', lambda m: m.group(1) + ANIM_ROW, s, count=1, flags=re.S)

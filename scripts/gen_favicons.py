@@ -5,12 +5,10 @@ Mark proportions are unchanged from the previous files."""
 import os
 from PIL import Image, ImageDraw
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INK = (5, 7, 7)                      # styles.css --fg  #050707
-DARK_BG, DARK_FG = (0, 0, 0), (237, 231, 219)   # styles.css dark: --bg #000000, --fg #EDE7DB
-SVG = ("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><style>g{stroke:#050707}"
-       "@media (prefers-color-scheme:dark){g{stroke:#EDE7DB}}</style>"
-       "<g fill=\"none\" stroke-width=\"12\"><rect x=\"10\" y=\"10\" width=\"80\" height=\"80\"/>"
-       "<path d=\"M10 10 L90 90 M90 10 L10 90\"/></g></svg>")
+OLIVE = "#808a54"; INK = (0x80, 0x8a, 0x54)   # one mid-tone olive: >=3.2:1 on light (#f1f3f4) and dark (#35363a) tab backgrounds
+DARK_BG, DARK_FG = (0, 0, 0), INK   # styles.css dark: --bg #000000, --fg #EDE7DB
+SVG = ("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><g fill=\"none\" stroke=\""+OLIVE+"\" stroke-width=\"12\">"
+       "<rect x=\"10\" y=\"10\" width=\"80\" height=\"80\"/><path d=\"M10 10 L90 90 M90 10 L10 90\"/></g></svg>")
 
 def mask(px, scale=1.0, off=0.0, ss=8):
     n = px * ss
@@ -34,7 +32,8 @@ def rgba(px):
 
 if __name__ == "__main__":
     open(f"{root}/site/favicon.svg", "w").write(SVG)
-    # favicon.png / favicon.ico were already transparent (verified): left byte-identical so the mark is unchanged.
+    rgba(64).save(f"{root}/site/favicon.png", optimize=True)
+    rgba(48).save(f"{root}/site/favicon.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48)], append_images=[rgba(16), rgba(32)])
     ap = Image.new("RGB", (180, 180), DARK_BG)          # iOS ignores alpha: explicit dark fill
     ap.paste(Image.new("RGB", (180, 180), DARK_FG), (0, 0), mask(180, 1.5 / 1.8, 15 / 1.8))   # same 1.5x scale + 15px pad as before
     ap.save(f"{root}/site/apple-touch-icon.png", optimize=True)
